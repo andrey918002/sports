@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автомобили</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f9;
+            color: #333;
+        }
+        nav {
+            margin: 20px;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        nav a:hover {
+            color: #ff6600;
+        }
+        .content {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Автомобильный сайт</h1>
+    <nav>
+        <a class="btn btn-primary" href="{% url 'home' %}">🏠 На основную</a>
+        <a href="{% url 'cars:home' %}">Главная</a>
+        <a href="{% url 'cars:toyota' %}">Тойота</a>
+        <a href="{% url 'cars:honda' %}">Хонда</a>
+        <a href="{% url 'cars:renault' %}">Рено</a>
+    </nav>
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

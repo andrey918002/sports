@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Текущий день недели</title>
+    <link rel="stylesheet" href="{% static 'weekdays/css/style.css' %}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            background: no-repeat center center fixed;
+            background-size: cover;
+            transition: background 0.5s ease-in-out;
+        }
+        h1 {
+            font-size: 60px;
+            background: rgba(0,0,0,0.4);
+            padding: 20px 40px;
+            border-radius: 12px;
+        }
+
+        a {
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #0056b3;
+            font-size: 30px;
+        }
+        a:hover {
+            color: #ff6600;
+        }
+
+    </style>
+</head>
+<body>
+    {% comment %} Определяем фон по дню недели {% endcomment %}
+    {% if day_name == "Понедельник" %}
+        <script>document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1508923567004-3a6b8004f3d9?auto=format&fit=crop&w=1950&q=80')";</script>
+    {% elif day_name == "Вторник" %}
+        <script>document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1950&q=80')";</script>
+    {% elif day_name == "Среда" %}
+        <script>document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1950&q=80')";</script>
+    {% elif day_name == "Четверг" %}
+        <script>document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1519817914152-22a1f3a1a0b0?auto=format&fit=crop&w=1950&q=80')";</script>
+    {% elif day_name == "Пятница" %}
+        <script>document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1950&q=80')";</script>
+    {% elif day_name == "Суббота" %}
+        <script>document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1508921231453-4ec18d1190f5?auto=format&fit=crop&w=1950&q=80')";</script>
+    {% elif day_name == "Воскресенье" %}
+        <script>document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1950&q=80')";</script>
+    {% endif %}
+    <a class="btn btn-primary" href="{% url 'home' %}">🏠 На основную</a>
+    <h1>Сегодня: {{ day_name }}</h1>
+</body>
+</html>
